@@ -114,18 +114,6 @@ function clearCachedToken(token) {
   });
 }
 
-function captureVisibleTab(windowId) {
-  return new Promise((resolve, reject) => {
-    chrome.tabs.captureVisibleTab(windowId, { format: "png" }, dataUrl => {
-      if (chrome.runtime.lastError || !dataUrl) {
-        reject(new Error(chrome.runtime.lastError?.message || "Unable to capture tab"));
-      } else {
-        resolve(dataUrl);
-      }
-    });
-  });
-}
-
 function downloadImage(dataUrl, filename) {
   return new Promise((resolve, reject) => {
     chrome.downloads.download(
@@ -175,42 +163,39 @@ async function captureNodeScreenshot(tabId, selector) {
   if (!selector) throw new Error("Missing selector for capture");
 
   await dbgAttach(tabId);
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  //this await is crucial for preventing screenshot ghosting, the reason is that
+  //when attaching the debugger, a warning banner is shown, this would mess up the screenshot
+  //causing image ghosting. Wait few milliseconds the ensure the page is stable, then take the
+  //screenshot solves the problem.
+  await new Promise(resolve => setTimeout(resolve, 500));
   try {
     await dbgSend(tabId, "Page.enable");
-    await dbgSend(tabId, "DOM.enable");
-
-    const { root } = await dbgSend(tabId, "DOM.getDocument", { depth: -1 });
-    const { nodeId } = await dbgSend(tabId, "DOM.querySelector", {
-      nodeId: root.nodeId,
-      selector
+    const evalResult = await dbgSend(tabId, "Runtime.evaluate", {
+      expression: `(function() {
+        const el = document.querySelector(${JSON.stringify(selector)});
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left + window.scrollX,
+          y: r.top + window.scrollY,
+          width: r.width,
+          height: r.height
+        };
+      })();`,
+      returnByValue: true,
+      awaitPromise: true
     });
-    if (!nodeId) throw new Error("Node not found for selector: " + selector);
 
-    const box = await dbgSend(tabId, "DOM.getBoxModel", { nodeId });
-    if (!box?.model?.content) throw new Error("Box model not available");
-
-    // const xs = [box.model.content[0], box.model.content[2], box.model.content[4], box.model.content[6]];
-    // const ys = [box.model.content[1], box.model.content[3], box.model.content[5], box.model.content[7]];
-    // const minX = Math.min(...xs);
-    // const maxX = Math.max(...xs);
-    // const minY = Math.min(...ys);
-    // const maxY = Math.max(...ys);
-
-    const contentBox = box.model.content;
-    const warningBannerOffset = 50;
-    // Extract necessary coordinates:
-    // CDP Viewport clip requires x, y, width, height, and scale.
-    const x = contentBox[0]; // x coordinate of top-left corner
-    const y = contentBox[1] + warningBannerOffset; // y coordinate of top-left corner
-    const width = contentBox[2] - contentBox[0]; // width
-    const height = contentBox[5] - contentBox[1]; // height
+    const clipRect = evalResult?.result?.value;
+    if (!clipRect || !clipRect.width || !clipRect.height) {
+      throw new Error("Failed to get bounding rect for selector: " + selector);
+    }
 
     const clip = {
-      x: x,
-      y: y,
-      width: width,
-      height: height,
+      x: clipRect.x,
+      y: clipRect.y,
+      width: clipRect.width,
+      height: clipRect.height,
       scale: 1
     };
 
@@ -392,12 +377,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         if (!_sender?.tab?.id) throw new Error("No tab for capture");
         const { selector } = message;
         const dataUrl = await captureNodeScreenshot(_sender.tab.id, selector);
-        sendResponse({ ok: true, dataUrl });
-        return;
-      }
-      case "capture-step": {
-        const windowId = _sender?.tab?.windowId;
-        const dataUrl = await captureVisibleTab(windowId);
         sendResponse({ ok: true, dataUrl });
         return;
       }

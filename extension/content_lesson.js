@@ -35,20 +35,16 @@ function buildStepFilename(startData, ids, stepEl) {
   return `${safeTopic}-${topicId}-${safeStep}.png`;
 }
 
-function ensureStepPositioning(el) {
-  const style = window.getComputedStyle(el);
-  if (style.position === "static" || !style.position) {
-    el.style.position = "relative";
-  }
-}
-
 function createHoverButton() {
   const btn = document.createElement("div");
-  btn.textContent = "📸";
+  btn.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 7h2l1-2h8l1 2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </svg>
+  `;
   btn.style.position = "absolute";
-  btn.style.top = "6px";
-  btn.style.right = "6px";
-  btn.style.background = "rgba(0,0,0,0.6)";
+  btn.style.background = "rgba(162, 158, 158, 0.75)";
   btn.style.color = "white";
   btn.style.borderRadius = "4px";
   btn.style.padding = "4px 6px";
@@ -60,76 +56,27 @@ function createHoverButton() {
   return btn;
 }
 
-function inlineStylesRecursive(source, target) {
-  const computed = window.getComputedStyle(source);
-  for (const key of computed) {
-    target.style.setProperty(key, computed.getPropertyValue(key), computed.getPropertyPriority(key));
+function ensureStepPositioning(stepEl) {
+  const style = window.getComputedStyle(stepEl);
+  if (style.position === "static" || !style.position) {
+    stepEl.style.position = "relative";
   }
-  const sourceChildren = Array.from(source.childNodes);
-  const targetChildren = Array.from(target.childNodes);
-  sourceChildren.forEach((child, idx) => {
-    if (child.nodeType === Node.ELEMENT_NODE && targetChildren[idx]) {
-      inlineStylesRecursive(child, targetChildren[idx]);
-    }
-  });
 }
 
-async function inlineImageSources(root) {
-  const imgs = Array.from(root.querySelectorAll("img"));
-  await Promise.all(
-    imgs.map(async img => {
-      // Replace all images with a tiny transparent pixel to avoid cross-origin taint.
-      const transparentPixel =
-        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMB/axuG94AAAAASUVORK5CYII=";
-      img.setAttribute("src", transparentPixel);
-      img.setAttribute("crossorigin", "anonymous");
-    })
-  );
+function positionHoverButton(stepEl) {
+  if (!hoverButton || !stepEl) return;
+  const offset = 50;
+  hoverButton.style.right = `${offset}px`;
+  hoverButton.style.top = `15px`;
+  hoverButton.style.left = "auto";
+  hoverButton.style.bottom = "auto";
+  hoverButton.style.display = "block";
 }
 
-function stripExternalBackgrounds(root) {
-  const all = root.querySelectorAll("*");
-  all.forEach(node => {
-    if (node.style) {
-      node.style.backgroundImage = "none";
-      node.style.background = "none";
-    }
-  });
-}
-
-function stripUnsafeElements(root) {
-  const selectors = ["iframe", "video", "audio", "object", "embed", "canvas"];
-  selectors.forEach(sel => {
-    root.querySelectorAll(sel).forEach(el => el.remove());
-  });
-
-  // Remove external image links inside svg/image tags
-  root.querySelectorAll("svg image").forEach(el => {
-    el.removeAttribute("href");
-    el.removeAttribute("xlink:href");
-  });
-
-  // Remove all SVGs to avoid external href/use taint (MathJax often embeds)
-  root.querySelectorAll("svg").forEach(el => el.remove());
-
-  // Remove style/link nodes that could re-introduce external references
-  root.querySelectorAll("style,link[rel=stylesheet]").forEach(el => el.remove());
-}
-
-function sleep(ms) {
+function waitFor(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
-
-function getStepRect(stepEl) {
-  const rect = stepEl.getBoundingClientRect();
-  return {
-    left: rect.left + window.scrollX,
-    top: rect.top + window.scrollY,
-    width: rect.width,
-    height: rect.height
-  };
-}
-
+  
 async function captureStepScreenshot(stepEl, startData, ids) {
   const filename = buildStepFilename(startData, ids, stepEl);
   const selector = stepEl?.id ? `#${stepEl.id}` : null;
@@ -193,8 +140,10 @@ function wireHoverForSteps(startData, ids) {
       currentStepEl = stepEl;
       if (!hoverButton.isConnected) {
         stepEl.appendChild(hoverButton);
+      } else if (hoverButton.parentElement !== stepEl) {
+        stepEl.appendChild(hoverButton);
       }
-      hoverButton.style.display = "block";
+      positionHoverButton(stepEl);
     });
 
     stepEl.addEventListener("mouseleave", () => {
