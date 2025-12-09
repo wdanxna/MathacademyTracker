@@ -1,0 +1,14 @@
+{
+  "name": "ma-tracker-mock-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight mock MathAcademy flow for testing the extension",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
+

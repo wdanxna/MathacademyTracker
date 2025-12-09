@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MathAcademy Tracker Settings</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 16px;
+        max-width: 640px;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 12px;
+      }
+      #status {
+        margin-top: 12px;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MathAcademy Tracker</h1>
+    <p>
+      Set the Google Sheets spreadsheet that should receive your activity logs.
+      You can paste an existing Spreadsheet ID or let the extension create one.
+    </p>
+
+    <label for="sheetId">Spreadsheet ID</label>
+    <input id="sheetId" type="text" placeholder="e.g. 1AbCdefGhIJK..." />
+
+    <div>
+      <button id="saveBtn">Save Spreadsheet ID</button>
+      <button id="createBtn">Create a new sheet for me</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "MathAcademy Activity Tracker",
+  "description": "Tracks MathAcademy lesson activity and logs it to Google Sheets.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "identity",
+    "tabs",
+    "downloads",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:3000/*",
+    "https://mathacademy.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MathAcademy Tracker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:3000/dashboard",
+        "https://mathacademy.com/learn*"
+      ],
+      "js": [
+        "content_dashboard.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost:3000/tasks/*/topics/*/lesson*",
+        "https://mathacademy.com/tasks/*/topics/*/lesson*"
+      ],
+      "js": [
+        "content_lesson.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "oauth2": {
+    "client_id": "879580347670-3uj2agiij1j9j51uecbf0qlomhttfqql.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  }
+}
+
