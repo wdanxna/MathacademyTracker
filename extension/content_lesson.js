@@ -50,7 +50,6 @@ function createHoverButton() {
   btn.style.padding = "4px 6px";
   btn.style.fontSize = "14px";
   btn.style.cursor = "pointer";
-  btn.style.zIndex = "9999";
   btn.style.userSelect = "none";
   btn.style.display = "none";
   return btn;
@@ -104,9 +103,45 @@ async function captureStepScreenshot(stepEl, startData, ids) {
 
   const dataUrl = response.dataUrl;
 
+  // Apply watermark before downloading.
+  const watermarked = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+
+      const text = "mathacademy.com";
+      // Fit text to the full height of the image based on text length.
+      const targetHeight = canvas.height * 0.99; // small padding
+      const estimatedCharHeight = 0.6; // rough ratio of char height to font size in bold Arial
+      const fontSize = Math.max(
+        40,
+        Math.floor(targetHeight / (text.length * estimatedCharHeight))
+      );
+      ctx.save();
+      // Position near the left with a small inset.
+      const insetX = Math.max(10, canvas.width * 0.08);
+      ctx.translate(insetX, canvas.height / 2);
+      ctx.rotate((-90 * Math.PI) / 180); // vertical
+      ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+      ctx.fillStyle = "rgba(0, 0, 0, 0.07)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+
+      resolve(canvas.toDataURL("image/png"));
+    };
+    img.onerror = () => reject(new Error("Failed to load screenshot for watermark"));
+    img.src = dataUrl;
+  });
+
   return new Promise((resolve, reject) => {
     chrome.runtime.sendMessage(
-      { type: "download-image", dataUrl, filename },
+      { type: "download-image", dataUrl: watermarked, filename },
       downloadResp => {
         if (chrome.runtime.lastError || !downloadResp?.ok) {
           reject(
