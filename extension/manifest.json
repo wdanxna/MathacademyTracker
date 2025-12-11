@@ -6,12 +6,10 @@
   "permissions": [
     "storage",
     "identity",
-    "tabs",
     "downloads",
     "debugger"
   ],
   "host_permissions": [
-    "<all_urls>",
     "http://localhost:3000/*",
     "https://mathacademy.com/*",
     "https://www.googleapis.com/*"
@@ -36,8 +34,8 @@
     },
     {
       "matches": [
-        "http://localhost:3000/tasks/*/topics/*/lesson*",
-        "https://mathacademy.com/tasks/*/topics/*/lesson*"
+        "http://localhost:3000/tasks/*/topics/*/*",
+        "https://mathacademy.com/tasks/*/topics/*/*"
       ],
       "js": [
         "content_lesson.js"

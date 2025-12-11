@@ -296,6 +296,7 @@ async function handleTopicStart(payload) {
   };
 
   await setInStorage({ [STORAGE_KEYS.activeTopic]: record });
+  console.debug("topic-start stored in storage: " + STORAGE_KEYS.activeTopic + ": " + JSON.stringify(record));
   return { ok: true, recorded: record };
 }
 
@@ -339,6 +340,7 @@ async function handleTopicComplete(payload) {
   await appendValues(token, sheetId, `${LOG_SHEET_NAME}!A:J`, [row]);
 
   await removeFromStorage([STORAGE_KEYS.activeTopic]);
+  console.debug("topic complete: " + JSON.stringify(combined));
   return { ok: true, sheetId, row };
 }
 
@@ -368,9 +370,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   (async () => {
     switch (message?.type) {
       case "topic-start":
+        console.debug("topic-start", message.payload);
         sendResponse(await handleTopicStart(message.payload || {}));
         return;
       case "topic-complete":
+        console.debug("topic-complete", message.payload);
         sendResponse(await handleTopicComplete(message.payload || {}));
         return;
       case "capture-step-node": {

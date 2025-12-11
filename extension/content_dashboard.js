@@ -69,6 +69,7 @@ function handleStartClick(event) {
   const info = parseTaskInfo(button);
   const course = parseCourseInfo();
   const startPayload = { ...info, ...course, startTime: Date.now() };
+  console.debug("start topic click", startPayload);
   rememberLocally(startPayload);
   sendStartEvent(startPayload);
 }
