@@ -12,7 +12,7 @@ function refreshInfo() {
       return;
     }
     const text = response.sheetId
-      ? `Sheet ID: ${response.sheetId}${response.sheetInitialized ? " (ready)" : ""}`
+      ? `Sheet ID: ${response.sheetId} (ready)`
       : "No sheet selected yet.";
     document.getElementById("sheetInfo").textContent = text;
     setStatus("");

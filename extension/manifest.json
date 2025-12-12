@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MathAcademy Activity Tracker",
   "description": "Tracks MathAcademy lesson activity and logs it to Google Sheets.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "permissions": [
     "storage",
     "identity",

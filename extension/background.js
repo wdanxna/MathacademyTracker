@@ -5,7 +5,7 @@
 const STORAGE_KEYS = {
   activeTopic: "maTracker.activeTopic",
   sheetId: "maTracker.sheetId",
-  sheetInitialized: "maTracker.sheetInitialized"
+
 };
 
 const SHEET_TITLE_BASE = "MathAcademy Activity Log";
@@ -272,18 +272,13 @@ async function appendValues(token, sheetId, range, rows) {
 }
 
 async function ensureSheetReady(token, courseName) {
-  const { [STORAGE_KEYS.sheetId]: storedId, [STORAGE_KEYS.sheetInitialized]: initialized } =
-    await getFromStorage([STORAGE_KEYS.sheetId, STORAGE_KEYS.sheetInitialized]);
+  const { [STORAGE_KEYS.sheetId]: storedId } = await getFromStorage([STORAGE_KEYS.sheetId]);
 
   let sheetId = storedId;
   if (!sheetId) {
     sheetId = await createSpreadsheet(token, courseName);
-    await setInStorage({ [STORAGE_KEYS.sheetId]: sheetId, [STORAGE_KEYS.sheetInitialized]: false });
-  }
-
-  if (!initialized) {
+    await setInStorage({ [STORAGE_KEYS.sheetId]: sheetId });
     await appendValues(token, sheetId, `${LOG_SHEET_NAME}!A1:J1`, [HEADER_ROW]);
-    await setInStorage({ [STORAGE_KEYS.sheetInitialized]: true });
   }
 
   return sheetId;
@@ -346,8 +341,7 @@ async function handleTopicComplete(payload) {
 
 async function handleSaveSheetId(sheetId) {
   await setInStorage({
-    [STORAGE_KEYS.sheetId]: sheetId,
-    [STORAGE_KEYS.sheetInitialized]: false
+    [STORAGE_KEYS.sheetId]: sheetId
   });
   return { ok: true, sheetId };
 }
@@ -355,16 +349,12 @@ async function handleSaveSheetId(sheetId) {
 async function handleCreateSheet() {
   const token = await getAuthToken(true);
   const sheetId = await createSpreadsheet(token);
+  await appendValues(token, sheetId, `${LOG_SHEET_NAME}!A1:J1`, [HEADER_ROW]);
   await setInStorage({
-    [STORAGE_KEYS.sheetId]: sheetId,
-    [STORAGE_KEYS.sheetInitialized]: false
+    [STORAGE_KEYS.sheetId]: sheetId
   });
   return { ok: true, sheetId };
 }
-
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.storage.local.set({ [STORAGE_KEYS.sheetInitialized]: false });
-});
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   (async () => {
@@ -397,13 +387,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         return;
       case "options-get-sheet": {
         const stored = await getFromStorage([
-          STORAGE_KEYS.sheetId,
-          STORAGE_KEYS.sheetInitialized
+          STORAGE_KEYS.sheetId
         ]);
         sendResponse({
           ok: true,
-          sheetId: stored[STORAGE_KEYS.sheetId] || "",
-          sheetInitialized: Boolean(stored[STORAGE_KEYS.sheetInitialized])
+          sheetId: stored[STORAGE_KEYS.sheetId] || ""
         });
         return;
       }

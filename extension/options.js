@@ -11,9 +11,7 @@ function loadExisting() {
       return;
     }
     document.getElementById("sheetId").value = response.sheetId || "";
-    if (response.sheetInitialized) {
-      setStatus("Sheet is connected and ready.");
-    }
+    setStatus("Sheet is connected and ready.");
   });
 }
 
