@@ -43,7 +43,19 @@ function createSheet() {
   });
 }
 
+function logout() {
+  setStatus("Signing out...", false);
+  chrome.runtime.sendMessage({ type: "options-logout" }, response => {
+    if (!response?.ok) {
+      setStatus(response?.error || "Logout failed.", true);
+      return;
+    }
+    setStatus("Signed out and local tokens cleared.");
+  });
+}
+
 document.getElementById("saveBtn").addEventListener("click", saveSheetId);
 document.getElementById("createBtn").addEventListener("click", createSheet);
+document.getElementById("logoutBtn").addEventListener("click", logout);
 document.addEventListener("DOMContentLoaded", loadExisting);
 

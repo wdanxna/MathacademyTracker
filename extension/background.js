@@ -114,6 +114,17 @@ function clearCachedToken(token) {
   });
 }
 
+async function revokeToken(token) {
+  try {
+    await fetch(`https://accounts.google.com/o/oauth2/revoke?token=${encodeURIComponent(token)}`, {
+      method: "GET",
+      mode: "no-cors"
+    });
+  } catch (_err) {
+    // Best-effort revoke; ignore errors.
+  }
+}
+
 function downloadImage(dataUrl, filename) {
   return new Promise((resolve, reject) => {
     chrome.downloads.download(
@@ -356,6 +367,23 @@ async function handleCreateSheet() {
   return { ok: true, sheetId };
 }
 
+async function handleLogout() {
+  // Best-effort revoke current token, clear cache, and drop local state.
+  try {
+    const token = await getAuthToken(false);
+    if (token) {
+      await revokeToken(token);
+      await clearCachedToken(token);
+    }
+  } catch (_err) {
+    // ignore; fall through to clearAllCachedAuthTokens
+  }
+
+  await new Promise(resolve => chrome.identity.clearAllCachedAuthTokens(() => resolve()));
+  await removeFromStorage([STORAGE_KEYS.activeTopic]);
+  return { ok: true };
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   (async () => {
     switch (message?.type) {
@@ -384,6 +412,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         return;
       case "options-create-sheet":
         sendResponse(await handleCreateSheet());
+        return;
+      case "options-logout":
+        sendResponse(await handleLogout());
         return;
       case "options-get-sheet": {
         const stored = await getFromStorage([

@@ -252,7 +252,7 @@ function ensureStartRecord(ids) {
   return fallback;
 }
 
-function parseAwardedXp(baseXpFromStart) {
+function  parseAwardedXp(baseXpFromStart) {
   const pointsEl = document.getElementById("finalScreen-pointsMessage");
   const text = pointsEl?.textContent || "";
   const boldNumbers =
