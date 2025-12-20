@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MathAcademy Activity Tracker</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #1f1f1f;
+        background: #f7f7f9;
+      }
+      header {
+        background: linear-gradient(120deg, #2c5be0, #23a1d8);
+        color: white;
+        padding: 28px 20px;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 20px 48px 20px;
+        background: white;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        margin-top: -20px;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 28px;
+      }
+      h2 {
+        margin-top: 28px;
+        font-size: 20px;
+      }
+      p {
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+      ul {
+        line-height: 1.6;
+        padding-left: 20px;
+      }
+      .card {
+        background: #f9fbff;
+        border: 1px solid #e4ecff;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 14px 0;
+      }
+      .tag {
+        display: inline-block;
+        background: #e8f0fe;
+        color: #1a5ad7;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        margin-right: 8px;
+      }
+      footer {
+        max-width: 900px;
+        margin: 0 auto 32px auto;
+        padding: 0 20px;
+        color: #555;
+      }
+      a {
+        color: #1a5ad7;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>MathAcademy Activity Tracker</h1>
+      <div>Chrome/Edge extension that logs your MathAcademy study activity to your own Google Sheet.</div>
+    </header>
+
+    <main>
+      <div class="card">
+        <span class="tag">Purpose</span>
+        <span class="tag">Productivity</span>
+        <p>
+          This extension helps learners track their MathAcademy progress. It records when you start and
+          finish a topic, how many XP were possible vs. earned, time spent, and (optionally) captures
+          per-step screenshots you trigger. All data stays in your Google account (Google Sheets you
+          own and downloads you initiate).
+        </p>
+      </div>
+
+      <h2>Get it from the Chrome Web Store</h2>
+      <p>
+        <a href="https://chromewebstore.google.com/detail/mathacademy-activity-trac/ndihplblcnalbaifocehdmgklidfbhff?utm_source=item-share-cb" target="_blank" rel="noopener">
+          MathAcademy Activity Tracker on Chrome Web Store
+        </a>
+      </p>
+
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/qQDZBE_mou8?si=RexIaJi8XY1Oezn9"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          style="position: absolute; top:0; left:0; width:100%; height:100%; border:0;"
+        ></iframe>
+      </div>
+
+      <h2>What the extension does</h2>
+      <ul>
+        <li>Detects topic start from the MathAcademy dashboard Start button.</li>
+        <li>Detects topic completion on the lesson final screen (XP earned vs. possible).</li>
+        <li>Calculates time spent between start and completion.</li>
+        <li>Writes a row to your chosen Google Sheet with timestamps, topic IDs/names, XP, and URL.</li>
+        <li>Lets you click a camera icon on any lesson step to capture a screenshot of that step; the image is watermarked and downloaded locally.</li>
+      </ul>
+
+      <h2>Permissions (why they are needed)</h2>
+      <ul>
+        <li><strong>identity</strong>: To obtain an OAuth token so the extension can write to your Google Sheet in your account.</li>
+        <li><strong>storage</strong>: To remember your selected Sheet ID and in-progress topic context locally.</li>
+        <li><strong>downloads</strong>: To save the screenshots you explicitly request.</li>
+        <li><strong>debugger</strong>: To call the Chrome DevTools screenshot command for capturing only the selected step node (avoids full-page capture and overlays).</li>
+      </ul>
+
+      <h2>Host access (scoped)</h2>
+      <ul>
+        <li><code>https://mathacademy.com/*</code> and <code>https://www.mathacademy.com/*</code>: Needed to read lesson/dashboard structure and detect starts/completions.</li>
+        <li><code>http://localhost:3000/*</code>: Only for local mock testing during development.</li>
+        <li><code>https://www.googleapis.com/*</code>: Google Sheets API writes.</li>
+      </ul>
+
+      <h2>Data handling</h2>
+      <ul>
+        <li>All logs are written only to your Google Sheet (in your account).</li>
+        <li>Screenshots are only taken when you click the camera icon and are saved locally via browser downloads.</li>
+        <li>No analytics, tracking pixels, or third-party servers are used.</li>
+        <li>No personal data is sold or shared.</li>
+      </ul>
+
+      <h2>Support</h2>
+      <p>
+        Questions or issues? Contact the maintainer at
+        <a href="mailto:wdanxna.app@gmail.com">wdanxna.app@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer>
+      <small>&copy; 2025 MathAcademy Activity Tracker. All rights reserved.</small>
+    </footer>
+  </body>
+</html>
+

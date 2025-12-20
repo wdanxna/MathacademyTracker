@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy & Data Use Policy — MathAcademy Activity Tracker</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #1f1f1f;
+        background: #f7f7f9;
+      }
+      header {
+        background: linear-gradient(120deg, #2c5be0, #23a1d8);
+        color: white;
+        padding: 28px 20px;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 20px 48px 20px;
+        background: white;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        margin-top: -20px;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 26px;
+      }
+      h2 {
+        margin-top: 26px;
+        font-size: 20px;
+      }
+      p, li {
+        line-height: 1.6;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      .card {
+        background: #f9fbff;
+        border: 1px solid #e4ecff;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 14px 0;
+      }
+      footer {
+        max-width: 900px;
+        margin: 0 auto 32px auto;
+        padding: 0 20px;
+        color: #555;
+      }
+      a {
+        color: #1a5ad7;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Privacy & Data Use Policy</h1>
+      <div>MathAcademy Activity Tracker</div>
+    </header>
+
+    <main>
+      <div class="card">
+        <strong>Summary:</strong>
+        We only process data needed to log your MathAcademy activity to a Google Sheet that you own, and to save screenshots you explicitly trigger. No data is sold or shared with third parties.
+      </div>
+
+      <h2>Data we collect and where it is stored</h2>
+      <ul>
+        <li><strong>Lesson activity:</strong> topic name/ID, XP possible/earned, start/end timestamps, minutes spent, task URL. Stored only in your Google Sheet (your Google account).</li>
+        <li><strong>Sheet settings:</strong> selected Sheet ID and a small “active topic” cache stored locally via <code>chrome.storage</code> on your device.</li>
+        <li><strong>Screenshots:</strong> only when you click the camera icon; saved via browser downloads to your local machine. Watermark is applied locally.</li>
+      </ul>
+
+      <h2>What we do NOT collect</h2>
+      <ul>
+        <li>No analytics, tracking pixels, or ads.</li>
+        <li>No personal information beyond what is needed to write to your chosen Google Sheet.</li>
+        <li>No passwords, payment info, or browsing history.</li>
+        <li>No server-side storage—there is no backend for this extension.</li>
+      </ul>
+
+      <h2>Permissions and justifications</h2>
+      <ul>
+        <li><strong>identity</strong>: Obtain an OAuth token so the extension can write rows to your Google Sheet in your account.</li>
+        <li><strong>storage</strong>: Save your selected Sheet ID and in-progress topic data locally.</li>
+        <li><strong>downloads</strong>: Save screenshots you explicitly request.</li>
+        <li><strong>debugger</strong>: Use Chrome DevTools protocol to capture only the selected lesson-step node (to avoid capturing the full page or overlays).</li>
+        <li><strong>Host access</strong>: Limited to MathAcademy domains (to read page structure and detect starts/completions), localhost for testing, and Google APIs for Sheets writes.</li>
+      </ul>
+
+      <h2>Data sharing</h2>
+      <p>We do not sell, rent, or share your data. All writes are to your own Google Sheet or your local downloads folder.</p>
+
+      <h2>User control</h2>
+      <ul>
+        <li>You can remove the extension at any time.</li>
+        <li>You can disconnect Sheets access by removing the OAuth grant from your Google Account permissions.</li>
+        <li>You can delete logged data directly from your Google Sheet.</li>
+      </ul>
+
+      <h2>Security</h2>
+      <p>Tokens are handled via the browser’s identity API. No external servers receive your data.</p>
+
+      <h2>Contact</h2>
+      <p>For questions or concerns, reach out to <a href="mailto:wdanxna.app@gmail.com">wdanxna.app@gmail.com</a>.</p>
+    </main>
+
+    <footer>
+      <small>&copy; 2025 MathAcademy Activity Tracker. All rights reserved.</small>
+    </footer>
+  </body>
+</html>
+
