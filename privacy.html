@@ -69,17 +69,48 @@
         We only process data needed to log your MathAcademy activity to a Google Sheet that you own, and to save screenshots you explicitly trigger. No data is sold or shared with third parties.
       </div>
 
-      <h2>Data we collect and where it is stored</h2>
+      <h2>Data Accessed (Google user data)</h2>
       <ul>
-        <li><strong>Lesson activity:</strong> topic name/ID, XP possible/earned, start/end timestamps, minutes spent, task URL. Stored only in your Google Sheet (your Google account).</li>
-        <li><strong>Sheet settings:</strong> selected Sheet ID and a small “active topic” cache stored locally via <code>chrome.storage</code> on your device.</li>
-        <li><strong>Screenshots:</strong> only when you click the camera icon; saved via browser downloads to your local machine. Watermark is applied locally.</li>
+        <li><strong>Google Sheets access (via OAuth token):</strong> to append rows to the sheet you select/provide. We do not read other Sheets content beyond the target sheet you designate; we only write rows.</li>
+        <li><strong>Basic profile token handling:</strong> OAuth token returned by Google Identity is used solely to call the Sheets API.</li>
+      </ul>
+
+      <h2>Data Accessed (MathAcademy)</h2>
+      <ul>
+        <li><strong>Lesson activity:</strong> topic name/ID, XP possible/earned, start/end timestamps, minutes spent, task URL.</li>
+        <li><strong>Sheet settings & state:</strong> selected Sheet ID and a small “active topic” cache stored locally via <code>chrome.storage</code> on your device.</li>
+        <li><strong>Screenshots:</strong> only when you click the camera icon; saved via browser downloads to your local machine. A watermark is applied locally.</li>
+      </ul>
+
+      <h2>Data Usage</h2>
+      <ul>
+        <li>Append a row to your chosen Google Sheet with the activity fields above.</li>
+        <li>Store sheet ID and active topic locally so we can resume logging if the page reloads.</li>
+        <li>When you click the camera button on a lesson step, capture that step and download the image locally with a watermark.</li>
+      </ul>
+
+      <h2>Data sharing</h2>
+      <p>We do not sell, rent, or share your data. Writes go only to your Google Sheet (in your account) or to your local downloads folder for screenshots. No third-party servers receive your data.</p>
+
+      <h2>Data storage & protection</h2>
+      <ul>
+        <li><strong>Google user data:</strong> OAuth token is obtained and used via the browser identity API; it is not sent to any server we control. Rows are written directly to your Sheet through Google’s API over HTTPS.</li>
+        <li><strong>Local data:</strong> Sheet ID and active-topic cache are stored in <code>chrome.storage</code> on your device.</li>
+        <li><strong>Screenshots:</strong> saved via browser downloads to your local machine; watermark applied locally.</li>
+        <li>No backend/server operated by us; no external databases.</li>
+      </ul>
+
+      <h2>Data retention & deletion</h2>
+      <ul>
+        <li><strong>Sheet rows:</strong> remain in your Google Sheet until you delete them. You fully control retention.</li>
+        <li><strong>Local storage:</strong> cleared when you remove the extension or manually clear browser extension storage.</li>
+        <li><strong>Screenshots:</strong> remain wherever you saved them locally; delete them from your device if you wish.</li>
+        <li><strong>OAuth access:</strong> revoke the token anytime in your Google Account permissions; the extension stops writing until re-authorized.</li>
       </ul>
 
       <h2>What we do NOT collect</h2>
       <ul>
         <li>No analytics, tracking pixels, or ads.</li>
-        <li>No personal information beyond what is needed to write to your chosen Google Sheet.</li>
         <li>No passwords, payment info, or browsing history.</li>
         <li>No server-side storage—there is no backend for this extension.</li>
       </ul>
@@ -93,18 +124,15 @@
         <li><strong>Host access</strong>: Limited to MathAcademy domains (to read page structure and detect starts/completions), localhost for testing, and Google APIs for Sheets writes.</li>
       </ul>
 
-      <h2>Data sharing</h2>
-      <p>We do not sell, rent, or share your data. All writes are to your own Google Sheet or your local downloads folder.</p>
-
       <h2>User control</h2>
       <ul>
-        <li>You can remove the extension at any time.</li>
-        <li>You can disconnect Sheets access by removing the OAuth grant from your Google Account permissions.</li>
-        <li>You can delete logged data directly from your Google Sheet.</li>
+        <li>Remove the extension at any time.</li>
+        <li>Disconnect Sheets access by removing the OAuth grant in your Google Account permissions.</li>
+        <li>Delete logged data directly from your Google Sheet and remove downloaded screenshots locally.</li>
       </ul>
 
       <h2>Security</h2>
-      <p>Tokens are handled via the browser’s identity API. No external servers receive your data.</p>
+      <p>Tokens are handled via the browser’s identity API and sent only to Google APIs over HTTPS. No external servers receive your data.</p>
 
       <h2>Contact</h2>
       <p>For questions or concerns, reach out to <a href="mailto:wdanxna.app@gmail.com">wdanxna.app@gmail.com</a>.</p>
