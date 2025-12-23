@@ -72,9 +72,6 @@
     <header>
       <h1>MathAcademy Activity Tracker</h1>
       <div>Chrome/Edge extension that logs your MathAcademy study activity to your own Google Sheet.</div>
-      <div style="margin-top:8px;">
-        <a href="privacy.html" style="color: #e8f0fe; text-decoration: underline;">Privacy & Data Use Policy</a>
-      </div>
     </header>
 
     <main>
@@ -94,6 +91,11 @@
         <a href="https://chromewebstore.google.com/detail/mathacademy-activity-trac/ndihplblcnalbaifocehdmgklidfbhff?utm_source=item-share-cb" target="_blank" rel="noopener">
           MathAcademy Activity Tracker on Chrome Web Store
         </a>
+      </p>
+
+      <h2>Privacy & Data Use Policy</h2>
+      <p>
+        Read our <a href="privacy.html" target="_blank" rel="noopener">Privacy & Data Use Policy</a> to see what data we access, how we use it, and how you control it.
       </p>
 
       <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
@@ -117,6 +119,20 @@
         <li>Calculates time spent between start and completion.</li>
         <li>Writes a row to your chosen Google Sheet with timestamps, topic IDs/names, XP, and URL.</li>
         <li>Lets you click a camera icon on any lesson step to capture a screenshot of that step; the image is watermarked and downloaded locally.</li>
+      </ul>
+
+      <h2>Usage</h2>
+      <ul>
+        <li>Install the extension from the Chrome Web Store.</li>
+        <li>Open the options page and either create a new Google Sheet or paste an existing Sheet ID.</li>
+        <li>
+          <strong>What is a Sheet ID?</strong> It’s the long identifier in the Sheets URL. Example:<br />
+          <code>https://docs.google.com/spreadsheets/d/<strong>YOUR_SHEET_ID_HERE</strong>/edit</code><br />
+          Copy the part between <code>/d/</code> and <code>/edit</code> and paste it into the options page.
+        </li>
+        <li>On MathAcademy, click Start on a lesson; the extension records start time, topic ID/name, and XP possible.</li>
+        <li>When you finish the lesson (final screen), the extension logs XP earned and time spent to your Sheet.</li>
+        <li>To capture a lesson step, hover a step block to show the camera button, click it to download a watermarked screenshot.</li>
       </ul>
 
       <h2>Permissions (why they are needed)</h2>
